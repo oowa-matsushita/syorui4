@@ -484,6 +484,8 @@
   .fold-body { background: #DCE4EE; border: 1px solid var(--ink); border-top: none; border-radius: 0 0 var(--r) var(--r); padding: 14px 14px 16px; }
   .fold-body .subsec { border-left-color: #B7C3D3; }
   .fold-body .note { border-left-color: #B7C3D3; }
+  /* 開いた欄の中は少し狭いので、県を選ぶ還付書類のカードは横いっぱいにする */
+  .fold-body .subsec .item:has(.pick-note) { grid-column: 1 / -1; }
   .fold-mark { margin-left: auto; font-size: .85rem; letter-spacing: .04em; padding: 2px 12px; border-radius: 999px; background: var(--ink); color: #fff; }
   .fold-btn[aria-expanded="true"] .fold-mark { background: var(--sheet); color: var(--ink); border: 1px solid var(--ink); }
 
@@ -624,7 +626,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="peek" id="peek" aria-hidden="true"></div>
 
-<script src="data.js?v=20261119b"></script>
+<script src="data.js?v=20261129a"></script>
 <script src="attach.js?v=20261117a"></script>
 <script>
 (() => {
