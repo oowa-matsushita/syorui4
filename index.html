@@ -477,6 +477,15 @@
   section.tint-red .name { color: #8E2A20; }
   section.tint-red .grid { grid-template-columns: 1fr; }
 
+  /* タイトルの右の更新情報 */
+  header { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  header h1 { margin: 0; }
+  @media (min-width: 1129px) { header { padding-left: calc((100% - 1080px) / 2); padding-right: calc((100% - 1080px) / 2); } }
+  .news { margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: .88rem; color: var(--ink);
+    background: #FBECEA; border: 1px solid #EBB9B3; border-radius: 999px; padding: 4px 14px; }
+  .news::before { content: "更新"; flex: none; white-space: nowrap; font-size: .75rem; font-weight: 700; color: #fff; background: var(--shu); border-radius: 999px; padding: 1px 8px; }
+  @media (max-width: 640px) { .news { font-size: .8rem; border-radius: 12px; align-items: flex-start; } .news::before { margin-top: 2px; } }
+
   /* 開く欄（下取りが別名義の場合 など） */
   section.fold h2 { padding: 0; border-bottom: none; }
   section.fold h2::before { display: none; }
@@ -517,6 +526,7 @@
     </svg>
     <span class="word"><span class="w1">書類印刷</span><span class="w2">システム</span></span>
   </h1>
+  <p class="news" id="news" hidden></p>
   <button class="cnt-open" id="cntOpen" aria-label="利用回数" tabindex="-1"></button>
 </header>
 <main>
@@ -634,7 +644,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="peek" id="peek" aria-hidden="true"></div>
 
-<script src="data.js?v=20261130b"></script>
+<script src="data.js?v=20261130c"></script>
 <script src="attach.js?v=20261117a"></script>
 <script>
 (() => {
@@ -642,6 +652,8 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 
   document.title = TITLE;
+  // タイトルの右の更新情報（data.js の NEWS）
+  if (typeof NEWS === "string" && NEWS.trim()) { $("#news").textContent = NEWS.trim(); $("#news").hidden = false; }
   // タイトルはロゴで表示（TITLE はブラウザのタブ名に使う）
 
 
