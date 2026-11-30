@@ -469,6 +469,14 @@
     .toast { bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
   }
 
+  /* うすい赤のカード（tint: "red"。年末年始のご案内など、目立たせたいお知らせ） */
+  section.tint-red .item { background: #FBECEA; border-color: #EBB9B3; }
+  section.tint-red .item:hover { border-color: var(--shu); }
+  section.tint-red .item.on { background: #F7DCD8; border-color: var(--shu); box-shadow: inset 4px 0 0 var(--shu); }
+  section.tint-red .item.on .mark { background: var(--shu); border-color: var(--shu); }
+  section.tint-red .name { color: #8E2A20; }
+  section.tint-red .grid { grid-template-columns: 1fr; }
+
   /* 開く欄（下取りが別名義の場合 など） */
   section.fold h2 { padding: 0; border-bottom: none; }
   section.fold h2::before { display: none; }
@@ -626,7 +634,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="peek" id="peek" aria-hidden="true"></div>
 
-<script src="data.js?v=20261130a"></script>
+<script src="data.js?v=20261130b"></script>
 <script src="attach.js?v=20261117a"></script>
 <script>
 (() => {
@@ -902,13 +910,13 @@
     const open = sec.fold && isFoldOpen(sec.title);
     const head = sec.fold
       ? `<h2><button type="button" class="fold-btn" data-fold="${esc(sec.title)}" aria-expanded="${open}">${esc(sec.title)}<span class="fold-mark">${open ? "閉じる" : "開く"}</span></button></h2>`
-      : sec.sub ? `<h3>${esc(sec.title)}</h3>` : `<h2>${esc(sec.title)}</h2>`;
+      : sec.noHead ? "" : sec.sub ? `<h3>${esc(sec.title)}</h3>` : `<h2>${esc(sec.title)}</h2>`;
     const body = sec.fold && !open ? "" : `
       <div class="grid">${items.filter((x) => x.sec === sec.title).map(itemHtml).join("")}</div>
       ${sec.note ? `<ul class="note">${[].concat(sec.note).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}`;
     // 開く欄の中に、その欄に入る小見出しの欄（foldIn）を入れる
     const inner = open ? SECTIONS.filter((s) => s.foldIn === sec.title).map(sectionHtml).join("") : "";
-    const cls = [sec.sub ? "subsec" : "", sec.fold ? "fold" : "", open ? "open" : ""].filter(Boolean).join(" ");
+    const cls = [sec.sub ? "subsec" : "", sec.fold ? "fold" : "", open ? "open" : "", sec.tint ? "tint-" + sec.tint : ""].filter(Boolean).join(" ");
     return `<section class="${cls}">${head}${open ? `<div class="fold-body">${body}${inner}</div>` : body}</section>`;
   }
 

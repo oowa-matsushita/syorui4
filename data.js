@@ -137,6 +137,16 @@ const SECTIONS = [
     ],
   },
   {
+    // お客様へのお知らせ。返送リストには載せない。PDF は tools/nenmatsu/make.js で作る（毎年日付を直して作り直す）
+    title: "年末年始の営業日のご案内",
+    checklist: false,
+    noHead: true,       // 見出しを出さず、カードだけを出す
+    tint: "red",        // うすい赤のカードにする（目立たせたいお知らせ用）
+    items: [
+      { name: "年末年始の営業日のご案内", file: "nenmatsu.pdf" },
+    ],
+  },
+  {
     title: "役所などで取得",
     coverGroup: "役所などで取得していただきたい書類",   // 頭紙ではこの見出しの下に載ります
     obtain: true,       // お客様が取得する書類（印刷はせず、返送リストにだけ載せる）
@@ -333,14 +343,6 @@ const SECTIONS = [
       { name: "原 智昭", file: "etc-hara.pdf" },
       { name: "原木 浩行", file: "etc-haraki.pdf" },
       { name: "平賀 友章", file: "etc-hiraga.pdf" },
-    ],
-  },
-  {
-    // お客様へのお知らせ。返送リストには載せない。PDF は tools/nenmatsu/make.js で作る（毎年日付を直して作り直す）
-    title: "年末年始の営業日のご案内",
-    checklist: false,
-    items: [
-      { name: "年末年始の営業日のご案内", file: "nenmatsu.pdf" },
     ],
   },
 ];
