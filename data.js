@@ -121,6 +121,7 @@ const PRINT_ORDER = [
   "保管場所使用承諾証明書",
   "保管場所使用承諾証明書（見本）",
   "ETCセットアップ",             // 担当者のプルダウン
+  "年末年始の営業日のご案内",
 ];
 
 const SECTIONS = [
@@ -332,6 +333,14 @@ const SECTIONS = [
       { name: "原 智昭", file: "etc-hara.pdf" },
       { name: "原木 浩行", file: "etc-haraki.pdf" },
       { name: "平賀 友章", file: "etc-hiraga.pdf" },
+    ],
+  },
+  {
+    // お客様へのお知らせ。返送リストには載せない。PDF は tools/nenmatsu/make.js で作る（毎年日付を直して作り直す）
+    title: "年末年始の営業日のご案内",
+    checklist: false,
+    items: [
+      { name: "年末年始の営業日のご案内", file: "nenmatsu.pdf" },
     ],
   },
 ];
