@@ -24,7 +24,7 @@
 | `worker.js` / `wrangler.jsonc` | Cloudflare の設定と、利用回数を記録する仕組み（下記） |
 | `tools/kanpu-mihon/` | 還付書類の見本を作る道具（下記） |
 | `tools/shinsei-irai/` | 軽自動車「申請依頼書」（`shinsei-irai.pdf`）の見本4枚（購入・下取 × 個人・法人）を作る道具。`node tools/shinsei-irai/make.js`。押印なし・記入だけで案内、購入用は「所有権が付く場合は所有者欄は空欄」の注意入り（利用者と合意済み） |
-| `tools/nenmatsu/` | お客様向け「年末年始の営業日のご案内」（`nenmatsu.pdf`）を作る道具。**毎年** `make.js` の先頭の `OFF_FROM`（休みの初日）・`OFF_TO`（最終日）・`OPEN`（営業開始日）を直して `node tools/nenmatsu/make.js`。2026年度は 12/29〜1/2 休み、1/3 営業開始 |
+| `tools/nenmatsu/` | お客様向け「年末年始の営業日のご案内」（`nenmatsu.pdf`）を作る道具。**毎年** `make.js` の先頭の `OFF_FROM`（休みの初日）・`OFF_TO`（最終日）・`OPEN`（営業開始日）を直して `node tools/nenmatsu/make.js`。2026年度は 12/29〜1/2 休み、1/3 営業開始。デザインは会社の案内文書の形（お客様各位・記・以上、黒1色の明朝体）で、色やカレンダーは使わない（利用者の希望） |
 | `tools/shako-teishutsu/` | お客様向け「車庫証明の提出の仕方」（`shako-teishutsu.pdf`）の元のページ。文章を直したら `node tools/shako-teishutsu/make.js` でPDFを作り直す（藍色1色・BIZ UDPゴシックを埋め込み） |
 
 外部ライブラリは使うときだけ読み込む：pdf-lib（PDFの結合）、pdf.js（カーソルを乗せたときの縮小表示）、Leaflet（配置図作成の地図）。どれも cdnjs から。
