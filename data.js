@@ -191,7 +191,7 @@ const SECTIONS = [
       { name: "所有権解除", key: "所有権解除依頼書", choices: [
         { name: "汎用",   file: "shoyuken-kaijo.pdf", mihon: "mihon-shoyuken-kaijo.png", mihonName: "所有権解除依頼書（見本）", listName: "所有権解除依頼書" },
         // オリコプロダクトファイナンスの書類は4ページ（ご案内・記入例・車検証コピーの案内・交付依頼書）。記入例が入っているので見本は別に付けない
-        { name: "オリコ", file: "kaijo-orico.pdf", listName: "所有権解除書類（オリコプロダクトファイナンス・記入例つき）" },
+        { name: "オリコP", file: "kaijo-orico.pdf", listName: "所有権解除書類（オリコプロダクトファイナンス・記入例つき）" },
       ] },
     ],
   },
