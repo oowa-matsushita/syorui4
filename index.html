@@ -644,7 +644,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="peek" id="peek" aria-hidden="true"></div>
 
-<script src="data.js?v=20261130c"></script>
+<script src="data.js?v=20261203a"></script>
 <script src="attach.js?v=20261117a"></script>
 <script>
 (() => {
@@ -703,7 +703,7 @@
     const k = chosen(x).key;
     return k in edited ? edited[k] : ((typeof TEMPLATE_TEXT !== "undefined" && TEMPLATE_TEXT[k]) || "");
   };
-  const listNameOf = (x) => (x.choices ? x.tmpl.replace("{name}", chosen(x).name) : x.listName);
+  const listNameOf = (x) => (x.choices ? (chosen(x).listName || x.tmpl.replace("{name}", chosen(x).name)) : x.listName);
   const byId = (id) => items.find((x) => x.id === id);
 
   // ---------- 添付書類 ----------

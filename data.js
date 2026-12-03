@@ -187,7 +187,12 @@ const SECTIONS = [
         { name: "下取・個人",   file: "shinsei-irai.pdf", mihon: "mihon-shinsei-irai-shitadori.jpg",        mihonName: "申請依頼書（下取・個人）（見本）" },
         { name: "下取・法人",   file: "shinsei-irai.pdf", mihon: "mihon-shinsei-irai-shitadori-houjin.jpg", mihonName: "申請依頼書（下取・法人）（見本）" },
       ] },
-      { name: "所有権解除依頼書",       file: "shoyuken-kaijo.pdf", mihon: "mihon-shoyuken-kaijo.png", mihonName: "所有権解除依頼書（見本）" },
+      // 所有権解除はローン会社ごとに書類を選ぶ。choices の listName … 頭紙での名前（書類ごとに変えたいとき）
+      { name: "所有権解除", key: "所有権解除依頼書", choices: [
+        { name: "汎用",   file: "shoyuken-kaijo.pdf", mihon: "mihon-shoyuken-kaijo.png", mihonName: "所有権解除依頼書（見本）", listName: "所有権解除依頼書" },
+        // オリコプロダクトファイナンスの書類は4ページ（ご案内・記入例・車検証コピーの案内・交付依頼書）。記入例が入っているので見本は別に付けない
+        { name: "オリコ", file: "kaijo-orico.pdf", listName: "所有権解除書類（オリコプロダクトファイナンス・記入例つき）" },
+      ] },
     ],
   },
   {
